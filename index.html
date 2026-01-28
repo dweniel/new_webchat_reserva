@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WebChat - Rê</title>
+  
+  <!-- CSS do WebChat Widget -->
+  <link rel="stylesheet" href="webchat-widget.css">
+  
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      min-height: 100vh;
+      background: #f5f5f5;
+      color: #333;
+    }
+    .page-content {
+      padding: 40px 20px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    h1 { margin-bottom: 16px; }
+    h2 { margin-top: 30px; margin-bottom: 16px; font-size: 1.4em; }
+    p { line-height: 1.6; opacity: 0.8; margin-bottom: 12px; }
+    .info-box {
+      margin-top: 20px;
+      padding: 20px;
+      background: #e8f5e9;
+      border-radius: 12px;
+      border-left: 4px solid #10b981;
+    }
+    .info-box h3 { color: #10b981; margin-bottom: 10px; }
+    .info-box p { margin-bottom: 8px; }
+    .code-box {
+      margin-top: 20px;
+      padding: 20px;
+      background: #fff3e0;
+      border-radius: 12px;
+      border-left: 4px solid #f59e0b;
+    }
+    .code-box h3 { color: #f59e0b; margin-bottom: 10px; }
+    .code-container {
+      position: relative;
+      margin-top: 12px;
+    }
+    .code-block {
+      display: block;
+      background: #1e1e2e;
+      color: #e2e8f0;
+      padding: 16px;
+      border-radius: 8px;
+      font-family: 'Fira Code', 'Monaco', 'Consolas', monospace;
+      font-size: 12px;
+      line-height: 1.5;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+    .copy-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      padding: 8px 16px;
+      background: #10b981;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+    .copy-btn:hover { background: #059669; }
+    .copy-btn.copied { background: #6366f1; }
+    .steps-list {
+      margin: 16px 0;
+      padding-left: 0;
+      list-style: none;
+    }
+    .steps-list li {
+      padding: 12px 16px;
+      margin-bottom: 8px;
+      background: #f0f0f0;
+      border-radius: 8px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .step-number {
+      background: #6366f1;
+      color: white;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: bold;
+      flex-shrink: 0;
+    }
+    .divider {
+      height: 1px;
+      background: #ddd;
+      margin: 30px 0;
+    }
+  </style>
+</head>
+<body>
+  <!-- Conteúdo da sua página -->
+  <div class="page-content">
+    <h1>🎉 WebChat Configurado com Sucesso!</h1>
+    <p>O widget do chat está aparecendo no canto inferior direito desta página. Clique nele para testar!</p>
+    
+    <div class="info-box">
+      <h3>📁 Arquivos do Widget</h3>
+      <p>Esta pasta contém 3 arquivos necessários para o funcionamento:</p>
+      <ul class="steps-list">
+        <li><span class="step-number">1</span> <strong>index.html</strong> - Esta página de teste</li>
+        <li><span class="step-number">2</span> <strong>webchat-widget.css</strong> - Estilos do chat</li>
+        <li><span class="step-number">3</span> <strong>webchat-widget.iife.js</strong> - Script do chat</li>
+      </ul>
+    </div>
+
+    <div class="divider"></div>
+
+    <h2>🚀 Como integrar no seu site</h2>
+    <p>Siga os passos abaixo para adicionar o chat ao seu site:</p>
+    
+    <ul class="steps-list">
+      <li><span class="step-number">1</span> Faça upload dos arquivos <strong>webchat-widget.css</strong> e <strong>webchat-widget.iife.js</strong> para o servidor do seu site</li>
+      <li><span class="step-number">2</span> Copie o código abaixo clicando no botão "Copiar código"</li>
+      <li><span class="step-number">3</span> Cole o código antes do fechamento da tag <strong>&lt;/body&gt;</strong> no HTML do seu site</li>
+      <li><span class="step-number">4</span> Ajuste os caminhos dos arquivos CSS e JS se necessário</li>
+    </ul>
+
+    <div class="code-box">
+      <h3>📋 Código para copiar</h3>
+      <p>Cole este código no HTML do seu site:</p>
+      <div class="code-container">
+        <button class="copy-btn" onclick="copyCode()">📋 Copiar código</button>
+        <pre class="code-block" id="code-to-copy">&lt;!-- WebChat Widget - CSS --&gt;
+&lt;link rel="stylesheet" href="webchat-widget.css"&gt;
+
+&lt;!-- WebChat Widget - Configuração --&gt;
+&lt;script&gt;
+window.WEBCHAT_CONFIG = {
+  channelUuid: '81310c47-8520-40bf-a8a2-281bd495b7ba',
+  socketUrl: 'https://websocket.weni.ai',
+  host: 'https://flows.weni.ai',
+  title: 'Rê',
+  subtitle: '',
+  inputPlaceholder: 'Digite sua mensagem...',
+  welcomeMessage: 'Oi, eu sou o Rê, e vou te ajudar a encontrar o presente perfeito (mesmo que seja pra você mesmo)! :) Me conta o que você está buscando.',
+  avatarUrl: 'data:image/jpeg;base64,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',
+  primaryColor: '#f43f5e',
+  secondaryColor: '#fb7185',
+  backgroundColor: '#ffffff',
+  userMessageColor: '#f43f5e',
+  botMessageColor: '#fff1f2',
+  headerColor: '#f43f5e',
+  footerColor: '#f8fafc',
+  textHeaderColor: '#ffffff',
+  textUserMessageColor: '#ffffff',
+  textBotMessageColor: '#1e293b',
+  textInputColor: '#1e293b',
+  textPlaceholderColor: '#94a3b8'
+};
+&lt;/script&gt;
+
+&lt;!-- WebChat Widget - Script --&gt;
+&lt;script src="webchat-widget.iife.js"&gt;&lt;/script&gt;</pre>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function copyCode() {
+      const codeElement = document.getElementById('code-to-copy');
+      const code = codeElement.innerText
+        .replace(/&lt;/g, '<')
+        .replace(/&gt;/g, '>');
+      
+      navigator.clipboard.writeText(code).then(() => {
+        const btn = document.querySelector('.copy-btn');
+        btn.textContent = '✅ Copiado!';
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.textContent = '📋 Copiar código';
+          btn.classList.remove('copied');
+        }, 2000);
+      });
+    }
+  </script>
+
+  <!-- Configuração do WebChat -->
+  <script>
+    window.WEBCHAT_CONFIG = {
+      // Conexão
+      channelUuid: '81310c47-8520-40bf-a8a2-281bd495b7ba',
+      socketUrl: 'https://websocket.weni.ai',
+      host: 'https://flows.weni.ai',
+      
+      // Textos
+      title: 'Rê',
+      subtitle: '',
+      inputPlaceholder: 'Digite sua mensagem...',
+      welcomeMessage: 'Oi, eu sou o Rê, e vou te ajudar a encontrar o presente perfeito (mesmo que seja pra você mesmo)! :) Me conta o que você está buscando.',
+      avatarUrl: 'data:image/jpeg;base64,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',
+      
+      // Cores - Componentes
+      primaryColor: '#f43f5e',
+      secondaryColor: '#fb7185',
+      backgroundColor: '#ffffff',
+      userMessageColor: '#f43f5e',
+      botMessageColor: '#fff1f2',
+      headerColor: '#f43f5e',
+      footerColor: '#f8fafc',
+      
+      // Cores - Textos
+      textHeaderColor: '#ffffff',
+      textUserMessageColor: '#ffffff',
+      textBotMessageColor: '#1e293b',
+      textInputColor: '#1e293b',
+      textPlaceholderColor: '#94a3b8',
+    };
+  </script>
+
+  <!-- Script do WebChat Widget -->
+  <script src="webchat-widget.iife.js"></script>
+</body>
+</html>
